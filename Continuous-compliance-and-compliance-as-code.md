@@ -35,8 +35,54 @@ In this hypothetical example, a company has decided to follow ETSI EN 303 645, a
 
 
 The next step is to express this in a computer readable format. The example below is in YAML. The data format is not important, but it is important to follow a schema.
-
-
+```
+- clause:
+      name: 5.1 No universal default passwords
+      provisions:
+        - provision:
+            id: 5.1-1
+            requirement_level: M C
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.1-2
+            requirement_level: M C
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.1-3
+            requirement_level: M
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.1-4
+            requirement_level: M C
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.1-5
+            requirement_level: M C
+            implemented: false
+            mapping: 
+  - clause:
+      name: 5.2 Implement a means to manage reports of vulnerabilities
+      provisions:
+        - provision:
+            id: 5.2-1
+            requirement_level: M
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.2-2
+            requirement_level: R
+            implemented: false
+            mapping: 
+        - provision:
+            id: 5.2-3
+            requirement_level: R
+            implemented: false
+            mapping: 
+```
 
 Note that the “Proofpoints” have been replaced with a more exact mapping, making them less vague. 
 
