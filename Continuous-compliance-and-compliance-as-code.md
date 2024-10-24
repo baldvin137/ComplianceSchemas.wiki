@@ -1,31 +1,37 @@
 Companies in regulated industries are familiar with compliance and have already integrated compliance into their workflows. However, compliance is now coming to all companies that provide products that contain software in the European Union, through the Cyber Resilience Act (CRA). The business risk of non-compliance will need to be managed, as the fines are significant, up to EUR 15 000 000. Therefore it is reasonable to implement an internal audit and compliance control to manage the risk. Traditional audits are often manual, which makes them costly, time consuming and only possible to execute occasionally. This is at odds with modern software development that emphasizes automation and agility when it comes to changes. One solution to this is to integrate the compliance controls into the development of the software, creating automatic controls of activities that are connected to compliance. The human decisions of what solutions to implement for specific requirements are still needed, but the control that the implementation is being followed can be automated and continuous, instantly detecting if some requirements are being violated. Compliance violations can happen e.g. if a certain test has not been executed, if an external web page has been removed or some feature is missing from the product. Continuous monitoring of compliance will make life easier for both business risk management and software development.
 
-[What is compliance as code and continuous compliance?](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.gslmhbf5ivof)
-[How can it be implemented?](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.xqd1uae98r5z)
-[Documenting policies in a computer readable format](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.y7zaq3fvqyds)
-[Example](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.l8gtqt89znje)
-[Automated checks of policies](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.affoqfg1bkl7)
-[Example](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.slnd5sdofqg8)
-[Execution and review](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.sx5m8lf6vf)
-[How we can help](https://docs.google.com/document/d/1mw_sm9VXdqnLER219SY2tqU1zh4vZf5l9nuX2kjrI-A/edit#heading=h.9fvx0f2xyjve)
+# What is compliance as code and continuous compliance?
 
-What is compliance as code and continuous compliance?
 Compliance work can be split into two parts: 
-Deciding on what policies are needed for compliance. 
-Checking that the policies decided in part 1 are followed. 
+1. Deciding on what policies are needed for compliance. 
+1. Checking that the policies decided in part 1 are followed. 
 
-Compliance as code refers to compliance policies that have been expressed in code, making it possible to automatically demonstrate compliance to these policies. This can be contrasted to compliance policies being written in human-centric documents (PDF, Word, Excel, etc.) and compliance being demonstrated by a manual review. Modern software development places emphasis on automating that which is possible to automate and thus achieve continuous integration and continuous deployment (CI/CD). Manual compliance methods risk colliding with such development practices, slowing down software development. To avoid this, compliance as code has been used in IT and in software development using CI/CD practices.
+**Compliance as code** refers to compliance policies that have been expressed in code, making it possible to automatically demonstrate compliance to these policies. This can be contrasted to compliance policies being written in human-centric documents (PDF, Word, Excel, etc.) and compliance being demonstrated by a manual review. Modern software development places emphasis on automating that which is possible to automate and thus achieve continuous integration and continuous deployment (CI/CD). Manual compliance methods risk colliding with such development practices, slowing down software development. To avoid this, compliance as code has been used in IT and in software development using CI/CD practices.
 
-Continuous compliance refers to using compliance as code to continuously monitor compliance. What “continuous” means will differ depending on the company, the important thing being that the frequency of compliance checks should be similar to the speed of other quality controls in the software development pipeline. This can be contrasted to manual compliance audits, which due to effort needed and scale of controls, usually means an audit once a year that will only cover selected parts with spot checks. The problem with sporadic audits is that the time from when compliance violations occur, till they get detected, can be very long. In addition to being out of compliance for a period of time, this also has negative consequences for software development, where quick feedback is preferable.
+**Continuous compliance** refers to using compliance as code to continuously monitor compliance. What “continuous” means will differ depending on the company, the important thing being that the frequency of compliance checks should be similar to the speed of other quality controls in the software development pipeline. This can be contrasted to manual compliance audits, which due to effort needed and scale of controls, usually means an audit once a year that will only cover selected parts with spot checks. The problem with sporadic audits is that the time from when compliance violations occur, till they get detected, can be very long. In addition to being out of compliance for a period of time, this also has negative consequences for software development, where quick feedback is preferable.
 
-The work of deciding what the relevant company policy for compliance should be is still manual work as it requires people to make decisions. But once the policies have been decided upon, there is a benefit in expressing them in code (including computer readable files) to automate the monitoring of compliance.
+The work of deciding what the relevant company policy for compliance is still manual work as it requires people to make decisions. But once the policies have been decided upon, there is a benefit in expressing them in code (including computer readable files) to automate the monitoring of compliance.
 How can it be implemented?
 There are as many ways to implement compliance as code and continuous compliance as there are ways of automating tests in a CI/CD pipeline. So there is not a “one size fits all” nor a silver bullet required. Below is one example of how this can be done.
 
-Documenting policies in a computer readable format
+# Documenting policies in a computer readable format
+
 When deciding policies for compliance, it is a good idea to start with a human centric format, such as a table in Word or Confluence. This is because during the development of the policies, there are usually different people with different expertise that need to discuss and agree. But once this has been achieved, the next step is to go from the human centric document format to a computer readable format. This will have two effects: a) It will be easier to automate controls. b) Ambiguities in the policies will be found when having to express them in a more exact format. 
-Example
-In this hypothetical example, a company has decided to follow ETSI EN 303 645, an open standard which is the closest fit to CRA according to ENISA. First of all, the people working with the product need to review the provisions in the standard and understand how it relates to their company and their product. The result might be a table something like this:
+
+## Example
+
+In this hypothetical example, a company has decided to follow ETSI EN 303 645, an open standard which is the closest fit to CRA according to ENISA. First of all, the people working with the product need to review the provisions in the standard and understand how it relates to their company and their product. The result might be a table like this:
+
+| Clause Number | Name                                       | Provision Number | Requirement Level | Implemented | Proofpoints                                 |
+|---------------|--------------------------------------------|------------------|-------------------|-------------|---------------------------------------------|
+| 5.1           | No universal default passwords             | 5.1-1            | M C               | Yes         | Test case for default password verified     |
+|               |                                            | 5.1-2            | M C               | Yes         | Inspection report confirmed compliance      |
+|               |                                            | 5.1-3            | M                 | No          | Audit indicated missing implementation      |
+|               |                                            | 5.1-4            | M C               | Yes         | Verified configuration and settings         |
+|               |                                            | 5.1-5            | M C               | Yes         | Internal review confirmed policy adherence  |
+| 5.2           | Implement a means to manage reports of vulnerabilities | 5.2-1            | M                 | Yes         | Incident report handling process validated  |
+|               |                                            | 5.2-2            | R                 | No          | Lacked evidence of a formal policy          |
+|               |                                            | 5.2-3            | R                 | No          | Document review indicated gaps              |
 
 
 The next step is to express this in a computer readable format. The example below is in YAML. The data format is not important, but it is important to follow a schema.
