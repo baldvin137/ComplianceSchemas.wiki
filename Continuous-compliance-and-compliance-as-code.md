@@ -25,11 +25,11 @@ In this hypothetical example, a company has decided to follow ETSI EN 303 645, a
 | Clause Number | Name                                       | Provision Number | Requirement Level | Implemented | Proofpoints                                 |
 |---------------|--------------------------------------------|------------------|-------------------|-------------|---------------------------------------------|
 | 5.1           | No universal default passwords             | 5.1-1            | M C               | Yes         | Test case for default password verified     |
-|               |                                            | 5.1-2            | M C               | Yes         | Inspection report confirmed compliance      |
+|               |                                            | 5.1-2            | M C               | Yes         | Test case for default confirmed compliance      |
 |               |                                            | 5.1-3            | M                 | No          | Audit indicated missing implementation      |
-|               |                                            | 5.1-4            | M C               | Yes         | Verified configuration and settings         |
-|               |                                            | 5.1-5            | M C               | Yes         | Internal review confirmed policy adherence  |
-| 5.2           | Implement a means to manage reports of vulnerabilities | 5.2-1            | M                 | Yes         | Incident report handling process validated  |
+|               |                                            | 5.1-4            | M C               | Yes         | Test case for authentication         |
+|               |                                            | 5.1-5            | M C               | Yes         | Test case for brute force  |
+| 5.2           | Implement a means to manage reports of vulnerabilities | 5.2-1            | M                 | Yes         | Vulnerability policy on website  |
 |               |                                            | 5.2-2            | R                 | No          | Lacked evidence of a formal policy          |
 |               |                                            | 5.2-3            | R                 | No          | Document review indicated gaps              |
 
@@ -42,13 +42,13 @@ The next step is to express this in a computer readable format. The example belo
         - provision:
             id: 5.1-1
             requirement_level: M C
-            implemented: false
-            mapping: 
+            implemented: true
+            mapping: https://internal.example.com/testdatabase/1234
         - provision:
             id: 5.1-2
             requirement_level: M C
-            implemented: false
-            mapping: 
+            implemented: true
+            mapping: https://internal.example.com/testdatabase/1234
         - provision:
             id: 5.1-3
             requirement_level: M
@@ -57,21 +57,21 @@ The next step is to express this in a computer readable format. The example belo
         - provision:
             id: 5.1-4
             requirement_level: M C
-            implemented: false
-            mapping: 
+            implemented: true
+            mapping: https://internal.example.com/testdatabase/5678
         - provision:
             id: 5.1-5
             requirement_level: M C
-            implemented: false
-            mapping: 
+            implemented: true
+            mapping: https://internal.example.com/testdatabase/9012
   - clause:
       name: 5.2 Implement a means to manage reports of vulnerabilities
       provisions:
         - provision:
             id: 5.2-1
             requirement_level: M
-            implemented: false
-            mapping: 
+            implemented: true
+            mapping: https://example.com/vulnerabilitypolicy
         - provision:
             id: 5.2-2
             requirement_level: R
@@ -89,6 +89,7 @@ Note that the “Proofpoints” have been replaced with a more exact mapping, ma
 At this point we have expressed what activities or artifacts are related to the ETSI EN 303 645 conformance. We may also want to express expectations, such as how often we want the activity to be done or how we validate the artifact. This could also be done directly in the automation code, but there are some benefits to expressing them in computer readable format, similar to above. Let’s say that we expect:
 Relevant test cases to be executed every month. This way we will discover if the test is not being run any more, if it has been missed for certain products, or if the test is failing and hasn’t been fixed.
 The links to external websites are functioning, i.e. not broken. This way we will discover if the external company web pages that we are using as a proof point of compliance has been moved or removed.
+
 Expressing these rules in a computer readable format could look something like this:
 
  
