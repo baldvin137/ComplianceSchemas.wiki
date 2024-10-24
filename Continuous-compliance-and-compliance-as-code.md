@@ -35,7 +35,7 @@ In this hypothetical example, a company has decided to follow ETSI EN 303 645, a
 
 
 The next step is to express this in a computer readable format. The example below is in YAML. The data format is not important, but it is important to follow a schema.
-```
+```yaml
 - clause:
       name: 5.1 No universal default passwords
       provisions:
