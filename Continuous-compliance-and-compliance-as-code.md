@@ -1,4 +1,4 @@
-Companies in regulated industries are familiar with compliance and have already integrated compliance into their workflows. However, compliance is now coming to all companies that provide products that contain software in the European Union, through the Cyber Resilience Act (CRA). The business risk of non-compliance will need to be managed, as the fines are significant, up to EUR 15 000 000. Therefore it is reasonable to implement an internal audit and compliance control to manage the risk. Traditional audits are often manual, which makes them costly, time consuming and only possible to execute occasionally. This is at odds with modern software development that emphasizes automation and agility when it comes to changes. One solution to this is to integrate the compliance controls into the development of the software, creating automatic controls of activities that are connected to compliance. The human decisions of what solutions to implement for specific requirements are still needed, but the control that the implementation is being followed can be automated and continuous, instantly detecting if some requirements are being violated. Compliance violations can happen e.g. if a certain test has not been executed, if an external web page has been removed or some feature is missing from the product. Continuous monitoring of compliance will make life easier for both business risk management and software development.
+Compliance is now coming to all companies that provide products that contain software in the European Union, through the Cyber Resilience Act (CRA). The business risk of non-compliance will need to be managed, as the fines are significant, up to EUR 15 000 000. Therefore it is reasonable to implement an internal audit and compliance control to manage the risk. Traditional audits are often manual, which makes them costly, time consuming and only possible to execute occasionally. This is at odds with modern software development that emphasizes automation and agility when it comes to changes. One solution to this is to integrate the compliance controls into the development of the software, creating automatic controls of activities that are connected to compliance. The human decisions of what solutions to implement for specific requirements are still needed, but the control that the implementation is being followed can be automated and continuous, instantly detecting if some requirements are being violated. Compliance violations can happen e.g. if a certain test has not been executed, if an external web page has been removed or some feature is missing from the product. Continuous monitoring of compliance will make life easier for both business risk management and software development.
 
 # What is compliance as code and continuous compliance?
 
@@ -91,8 +91,19 @@ Relevant test cases to be executed every month. This way we will discover if the
 The links to external websites are functioning, i.e. not broken. This way we will discover if the external company web pages that we are using as a proof point of compliance has been moved or removed.
 
 Expressing these rules in a computer readable format could look something like this:
-
- 
+```yaml
+ audit_rules:
+  - rule:
+      description: Relevant test cases to be executed every month.
+      rationale: This way we will discover if the test is not being run any more, if it has been missed for certain products, or if the test is failing and hasn’t been fixed.
+      expect: |
+        test_case_result == "passed" AND date_of_last_test < (current_date - 32 days)
+  - rule:
+      description: The links to external websites are functioning, i.e. not broken.
+      rationale: This way we will discover if the external company web pages that we are using as a proof point of compliance has been moved or removed.
+      expect: |
+        http_response_code == 200
+```
 
 Expressing rules outside the automation code itself has benefits at scale, as they become easier to review and change when there are many policies to monitor. But this is not strictly necessary. 
 Automated checks of policies
